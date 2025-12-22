@@ -1,0 +1,44 @@
+ORBITUNE PROPRIETARY LICENSE & TERMS OF USE
+VERSION: 1.0
+EFFECTIVE DATE: December 2025
+COPYRIGHT HOLDER: Yuvraj Singh Kushwah & Subhro Pal (Hereinafter "The Licensors")
+PROJECT: ORBITUNE - 3D Real-like Music Experience
+
+WARNING: READ CAREFULLY. THIS IS A LEGALLY BINDING AGREEMENT.
+
+1. OWNERSHIP AND INTELLECTUAL PROPERTY
+The software, source code, report content, algorithms, UI design, and methodologies contained within the "ORBITUNE" project are the exclusive, confidential, and proprietary intellectual property of Yuvraj Singh Kushwah and Subhro Pal. This project is protected by international copyright laws, trade secret laws, and intellectual property treaties. All rights are strictly reserved. NO PART OF THIS PROJECT IS OPEN SOURCE.
+
+2. STRICT GRANT OF LIMITED VIEWING RIGHTS
+The Licensors grant the user ("You") a revocable, non-exclusive, non-transferable, and limited right to VIEW the code and documentation solely for the purpose of:
+- Academic Verification: Verifying the authenticity of the Major Project Report submitted to Jagran Lakecity University.
+- Evaluation: Assessing the technical competence of the Licensors.
+You are strictly PROHIBITED from executing, running, compiling, or deploying this software.
+
+3. PROHIBITED ACTIONS (STRICT RESTRICTIONS)
+Under no circumstances are you permitted to:
+- Copy or Reproduce: Copy any portion of the source code, including but not limited to the Carousel Rotation System, Genre Detection Subsystem, or the MusicContext state management logic.
+- Reverse Engineer: Decompile, disassemble, or reverse engineer the proprietary Audio Processing Pipeline or the HRTF Processing Implementation to determine the underlying logic or proprietary parameters.
+- Derivative Works: Create any software, website, app, or service that is derived from, based on, or imitates the "ORBITUNE" conversational interface or spatial audio methodology.
+- Commercial Use: Sell, rent, lease, license, distribute, or otherwise use this project for any commercial purpose or financial gain.
+- Data Mining: Extract specific data points, such as the Genre Processing Profiles or EQ Curves for use in other machine learning models or audio engines.
+
+4. PROTECTION OF TRADE SECRETS
+The following components are declared Trade Secrets of the Licensors:
+- The specific implementation of the Dynamic Distance Variation formula: $distance(0) = base\_distance \times (1.125 - 0.475 \times \cos(0))$
+- The proprietary Prompt Engineering structures used for the Gemini AI Intent Detection
+- The specific Htdemucs configuration parameters (shifts, overlap) optimized for this system
+Any disclosure, publication, or unauthorized use of these Trade Secrets is a violation of this agreement.
+
+5. PENALTIES FOR UNAUTHORIZED USE
+If you are found in violation of this License:
+- Immediate Termination: Your rights to view this material are immediately revoked.
+- Legal Action: The Licensors reserve the right to file a lawsuit against the infringing party for Copyright Infringement and Theft of Trade Secrets.
+- Damages: The Licensors will seek the maximum statutory damages allowed by law. In many jurisdictions, willful copyright infringement can result in fines of up to $150,000 per infringed work plus legal fees.
+- Injunctive Relief: The Licensors will seek an immediate court order (injunction) to shut down any project, website, or service that utilizes code or specific methodologies stolen from ORBITUNE.
+
+6. DISCLAIMER OF LIABILITY
+THIS SOFTWARE IS PROVIDED "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES ARE DISCLAIMED. THE LICENSORS SHALL NOT BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE.
+
+7. GOVERNING LAW
+This agreement shall be governed by the laws of India. Any disputes arising from this project shall be subject to the exclusive jurisdiction of the courts in Bhopal, Madhya Pradesh.

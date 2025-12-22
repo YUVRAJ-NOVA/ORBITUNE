@@ -5,30 +5,16 @@ import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
 import { Menu, X, Sun, Moon, Github, Linkedin, Music, Headphones, Zap, Sparkles, Code, Brain, User, LogOut, ChevronDown } from "lucide-react"
-import { GridScan } from "@/components/GridScan"
-import CustomizePanel from "@/components/CustomizePanel"
+import GridScan from "@/components/GridScan"
+import Squares from "@/components/Squares"
+import AnimatedBackground from "@/components/AnimatedBackground"
 
 export default function HomePage() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
-  const [isDarkMode, setIsDarkMode] = useState(true) // true = dark mode
+  const [isDarkMode, setIsDarkMode] = useState(true) // Always start with dark mode for SSR consistency
   const [activeProfile, setActiveProfile] = useState(null)
   const [user, setUser] = useState(null)
   const [showUserMenu, setShowUserMenu] = useState(false)
-  const [gridConfig, setGridConfig] = useState({
-    sensitivity: 0.55,
-    lineThickness: 1,
-    linesColor: '#392e4e',
-    gridScale: 0.1,
-    scanColor: '#FF9FFC',
-    scanOpacity: 0.4,
-    lineJitter: 0.1,
-    scanGlow: 0.5,
-    scanSoftness: 2,
-    enablePost: true,
-    bloomIntensity: 0.6,
-    chromaticAberration: 0.002,
-    noiseIntensity: 0.01,
-  })
 
   const { scrollYProgress } = useScroll()
   const heroOpacity = useTransform(scrollYProgress, [0, 0.3], [1, 0])
@@ -116,7 +102,7 @@ export default function HomePage() {
     // Save theme to localStorage (sync with dashboard)
     const themeValue = newIsDarkMode ? 'dark' : 'light'
     localStorage.setItem('orbitune-ui-theme', themeValue)
-    
+
     // Trigger storage event manually for same-tab sync
     window.dispatchEvent(new StorageEvent('storage', {
       key: 'orbitune-ui-theme',
@@ -143,7 +129,7 @@ export default function HomePage() {
     setUser(null)
     setShowUserMenu(false)
   }
- 
+
   const handleGetStarted = () => {
     // Open the app dashboard directly (no auth required)
     window.location.href = 'http://localhost:5173/dashboard'
@@ -183,6 +169,7 @@ export default function HomePage() {
       icon: Code,
       gradient: "from-blue-500 to-purple-600",
       skills: ["React", "Node.js", "UI/UX", "Database Design"],
+      photo: "/subhro.jpg",
     },
     {
       id: "yuvraj",
@@ -192,34 +179,14 @@ export default function HomePage() {
       icon: Brain,
       gradient: "from-green-500 to-teal-600",
       skills: ["Machine Learning", "AI Integration", "Audio Processing", "Python"],
+      photo: "/yuvraj.png",
     },
   ]
 
   return (
-    <div className="min-h-screen bg-background text-foreground overflow-x-hidden relative">
-      {/* Global GridScan Background - Interactive */}
-      <div className="fixed inset-0 z-0">
-        <GridScan
-          sensitivity={gridConfig.sensitivity}
-          lineThickness={gridConfig.lineThickness}
-          linesColor={gridConfig.linesColor}
-          gridScale={gridConfig.gridScale}
-          scanColor={gridConfig.scanColor}
-          scanOpacity={gridConfig.scanOpacity}
-          lineJitter={gridConfig.lineJitter}
-          scanGlow={gridConfig.scanGlow}
-          scanSoftness={gridConfig.scanSoftness}
-          enablePost={gridConfig.enablePost}
-          bloomIntensity={gridConfig.bloomIntensity}
-          chromaticAberration={gridConfig.chromaticAberration}
-          noiseIntensity={gridConfig.noiseIntensity}
-        />
-      </div>
+    <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
 
-      {/* All content on top - pointer-events:none allows background interaction */}
-      <div className="relative z-10 pointer-events-none">
-
-      <nav className="fixed top-0 w-full z-50 glassmorphism-nav backdrop-blur-xl pointer-events-auto">
+      <nav className="fixed top-0 w-full z-50 glassmorphism-nav backdrop-blur-xl">
         <div className="max-w-7xl mx-auto px-3 sm:px-4 md:px-6 lg:px-8">
           <div className="flex items-center justify-between h-14 sm:h-16 lg:h-18">
             <motion.div
@@ -261,8 +228,6 @@ export default function HomePage() {
             </div>
 
             <div className="flex items-center space-x-2 sm:space-x-3 lg:space-x-4">
-              <CustomizePanel config={gridConfig} onConfigChange={setGridConfig} />
-              
               <Button variant="ghost" size="sm" onClick={toggleTheme} className="glow-effect interactive hover-scale h-8 w-8 sm:h-9 sm:w-9 p-0">
                 {isDarkMode ? <Sun className="h-3.5 w-3.5 sm:h-4 sm:w-4" /> : <Moon className="h-3.5 w-3.5 sm:h-4 sm:w-4" />}
               </Button>
@@ -459,10 +424,39 @@ export default function HomePage() {
         </AnimatePresence>
       </nav>
 
-      <section id="home" className="relative min-h-screen flex items-center justify-center overflow-hidden pt-14 sm:pt-16 pointer-events-auto">
+      <section id="home" className="relative min-h-screen flex items-center justify-center overflow-hidden pt-14 sm:pt-16">
+        <div className="absolute inset-0 z-0">
+          {!isDarkMode ? (
+            <GridScan
+              sensitivity={0.55}
+              lineThickness={1}
+              linesColor="#392e4e"
+              gridScale={0.1}
+              scanColor="#FF9FFC"
+              scanOpacity={0.4}
+              enablePost
+              bloomIntensity={0.6}
+              chromaticAberration={0.002}
+              noiseIntensity={0.01}
+              style={{ width: '100%', height: '100%', pointerEvents: 'auto' }}
+            />
+          ) : (
+            <Squares
+              speed={0.5}
+              squareSize={60}
+              direction='diagonal'
+              borderColor='rgb(23, 46, 53)'
+              hoverFillColor='rgb(48, 0, 97)'
+            />
+          )}
+          <div className="absolute bottom-0 left-0 w-32 h-0 bg-background/95 rounded-tr-lg z-50"></div>
+          <div className="absolute bottom-0 right-0 w-32 h-0 bg-background/95 rounded-tl-lg z-50"></div>
+          <div className="absolute inset-0 bg-gradient-to-b from-black/20 to-black/40 pointer-events-none"></div>
+        </div>
+
         <motion.div
           style={{ opacity: heroOpacity, scale: heroScale }}
-          className="relative z-10 text-center px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto"
+          className="relative z-10 text-center px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto pointer-events-none"
         >
           <motion.div variants={containerVariants} initial="hidden" animate="visible" className="mb-6 sm:mb-8 lg:mb-10">
             <motion.h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold font-orbitron mb-4 sm:mb-6 text-balance gradient-text tracking-wide leading-tight">
@@ -478,7 +472,7 @@ export default function HomePage() {
             variants={itemVariants}
             initial="hidden"
             animate="visible"
-            className="text-sm sm:text-base md:text-lg lg:text-xl xl:text-2xl text-muted-foreground mb-8 sm:mb-10 lg:mb-12 max-w-3xl mx-auto text-pretty font-electrolize tracking-wide uppercase leading-relaxed"
+            className="text-sm sm:text-base md:text-lg lg:text-xl xl:text-2xl text-white mb-8 sm:mb-10 lg:mb-12 max-w-3xl mx-auto text-pretty font-electrolize tracking-wide uppercase leading-relaxed"
           >
             IMMERSE YOURSELF IN REVOLUTIONARY 3D SPATIAL AUDIO TECHNOLOGY THAT TRANSFORMS HOW YOU EXPERIENCE MUSIC FOREVER.
           </motion.p>
@@ -486,7 +480,7 @@ export default function HomePage() {
           <motion.div variants={itemVariants} initial="hidden" animate="visible">
             <Button
               size="lg"
-                    className="gradient-bg text-white font-electrolize font-bold tracking-wider px-6 sm:px-8 py-3 sm:py-4 text-sm sm:text-base lg:text-lg transition-all duration-300 transform hover:scale-110 uppercase interactive h-12 sm:h-14"
+              className={`${isDarkMode ? 'bg-black text-white border border-black' : 'gradient-bg text-white'} font-electrolize font-bold tracking-wider px-6 sm:px-8 py-3 sm:py-4 text-sm sm:text-base lg:text-lg transition-all duration-300 transform hover:scale-110 uppercase interactive hover-pulse h-12 sm:h-14 pointer-events-auto`}
               onClick={handleGetStarted}
             >
               GET STARTED
@@ -496,7 +490,7 @@ export default function HomePage() {
         </motion.div>
       </section>
 
-      <section id="about" className="py-12 sm:py-16 lg:py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-background to-background/50 pointer-events-auto">
+      <section id="about" className="py-12 sm:py-16 lg:py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-background to-background/50">
         <div className="max-w-7xl mx-auto">
           <motion.div
             variants={containerVariants}
@@ -507,7 +501,7 @@ export default function HomePage() {
           >
             <motion.h2
               variants={itemVariants}
-              className="text-3xl sm:text-4xl lg:text-5xl font-bold font-orbitron mb-4 sm:mb-6 text-balance gradient-text tracking-wide uppercase interactive hover-glow"
+              className={`text-3xl sm:text-4xl lg:text-5xl font-bold font-orbitron mb-4 sm:mb-6 text-balance ${isDarkMode ? 'text-foreground' : 'gradient-text'} tracking-wide uppercase interactive`}
             >
               ABOUT ORBITUNE
             </motion.h2>
@@ -521,10 +515,10 @@ export default function HomePage() {
           </motion.div>
 
           <motion.div variants={itemVariants} initial="hidden" whileInView="visible" viewport={{ once: true }}>
-            <Card className="bg-white/5 backdrop-blur-xl border border-white/10 p-6 sm:p-8 lg:p-12 hover:scale-105 hover:bg-white/10 hover:border-white/20 transition-all duration-500 interactive pointer-events-auto">
+            <Card className={`glassmorphism-card p-6 sm:p-8 lg:p-12 hover:scale-105 transition-all duration-500 interactive ${!isDarkMode ? 'border border-black' : 'border-gradient'}`}>
               <div className="grid md:grid-cols-2 gap-6 sm:gap-8 lg:gap-12 items-center">
                 <div>
-                  <h3 className="text-xl sm:text-2xl lg:text-3xl font-bold font-orbitron mb-4 sm:mb-6 gradient-text tracking-wide uppercase interactive hover-glow">
+                  <h3 className={`text-xl sm:text-2xl lg:text-3xl font-bold font-orbitron mb-4 sm:mb-6 ${isDarkMode ? 'text-foreground' : 'gradient-text'} tracking-wide uppercase interactive`}>
                     THE FUTURE OF AUDIO
                   </h3>
                   <p className="text-sm sm:text-base lg:text-lg text-muted-foreground mb-4 sm:mb-6 leading-relaxed font-electrolize tracking-wide uppercase interactive">
@@ -537,21 +531,19 @@ export default function HomePage() {
                   </p>
                 </div>
                 <div className="flex justify-center mt-6 md:mt-0">
-                  <motion.div
-                    className="relative"
-                    whileHover={{ scale: 1.05 }}
-                    transition={{ type: "spring", stiffness: 300, damping: 20 }}
-                  >
-                    <div className="w-48 h-48 sm:w-56 sm:h-56 lg:w-64 lg:h-64 gradient-bg rounded-full blur-xl opacity-40 animate-pulse"></div>
-                    <div className="absolute inset-0 flex items-center justify-center">
-                      <motion.div
-                        animate={{ rotate: 360 }}
-                        transition={{ duration: 20, repeat: Number.POSITIVE_INFINITY, ease: "linear" }}
-                      >
-                        <Music className="h-16 w-16 sm:h-20 sm:w-20 lg:h-24 lg:w-24 text-primary" />
-                      </motion.div>
-                    </div>
-                  </motion.div>
+                  <div className="relative w-full max-w-md aspect-video rounded-lg overflow-hidden bg-black">
+                    <video
+                      className="w-full h-full object-cover"
+                      autoPlay={true}
+                      loop={true}
+                      muted={true}
+                      playsInline={true}
+                      preload="auto"
+                    >
+                      <source src="/about Orbitune.mp4" type="video/mp4" />
+                      Your browser does not support the video tag.
+                    </video>
+                  </div>
                 </div>
               </div>
             </Card>
@@ -559,8 +551,9 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="features" className="py-12 sm:py-16 lg:py-20 px-4 sm:px-6 lg:px-8 pointer-events-auto">
-        <div className="max-w-7xl mx-auto">
+      <section id="features" className="relative py-12 sm:py-16 lg:py-20 px-4 sm:px-6 lg:px-8 overflow-hidden">
+        <AnimatedBackground isDarkMode={isDarkMode} />
+        <div className="max-w-7xl mx-auto relative z-10">
           <motion.div
             variants={containerVariants}
             initial="hidden"
@@ -570,7 +563,7 @@ export default function HomePage() {
           >
             <motion.h2
               variants={itemVariants}
-              className="text-3xl sm:text-4xl lg:text-5xl font-bold font-orbitron mb-4 sm:mb-6 text-balance gradient-text tracking-wide uppercase interactive hover-glow"
+              className={`text-3xl sm:text-4xl lg:text-5xl font-bold font-orbitron mb-4 sm:mb-6 text-balance ${isDarkMode ? 'text-foreground' : 'gradient-text'} tracking-wide uppercase interactive`}
             >
               FEATURES
             </motion.h2>
@@ -578,7 +571,7 @@ export default function HomePage() {
               variants={itemVariants}
               className="text-base sm:text-lg lg:text-xl text-muted-foreground max-w-3xl mx-auto text-pretty font-electrolize tracking-wide uppercase interactive leading-relaxed"
             >
-              EXPERIENCE MUSIC LIKE NEVER BEFORE WITH OUR THREE CORE INNOVATIONS.
+              EXPERIENCE MUSIC LIKE NEVER BEFORE WITH OUR TWO CORE INNOVATIONS.
             </motion.p>
           </motion.div>
 
@@ -587,7 +580,7 @@ export default function HomePage() {
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
-            className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8"
+            className="grid sm:grid-cols-2 gap-4 sm:gap-6 lg:gap-8 max-w-6xl mx-auto"
           >
             {[
               {
@@ -596,13 +589,7 @@ export default function HomePage() {
                 description:
                   "IMMERSE YOURSELF IN MULTI-DIMENSIONAL SOUNDSCAPES THAT SURROUND AND ENVELOP YOU FROM EVERY ANGLE.",
                 gradient: "from-primary to-secondary",
-              },
-              {
-                icon: Sparkles,
-                title: "MOOD TRANSFORMATION",
-                description:
-                  "AI-POWERED TECHNOLOGY THAT ADAPTS YOUR MUSIC TO MATCH AND ENHANCE YOUR CURRENT EMOTIONAL STATE.",
-                gradient: "from-secondary to-accent",
+                video: "/3D spatial audio.mp4",
               },
               {
                 icon: Zap,
@@ -610,21 +597,34 @@ export default function HomePage() {
                 description:
                   "INTELLIGENT MUSIC ASSISTANT THAT LEARNS YOUR PREFERENCES AND SUGGESTS THE PERFECT TRACKS.",
                 gradient: "from-accent to-primary",
+                video: "/AI CHATBOT.mp4",
               },
             ].map((feature, index) => (
               <motion.div key={index} variants={itemVariants}>
-                <Card className="bg-white/5 backdrop-blur-xl border border-white/10 p-5 sm:p-6 lg:p-8 h-full group hover:scale-105 lg:hover:scale-110 hover:bg-white/10 hover:border-primary/30 transition-all duration-500 interactive pointer-events-auto">
-                  <div className="text-center">
-                    <div className="mb-4 sm:mb-5 lg:mb-6 flex justify-center">
-                      <motion.div
-                        className={`p-3 sm:p-3.5 lg:p-4 rounded-full bg-gradient-to-r ${feature.gradient} bg-opacity-20 group-hover:bg-opacity-40 transition-all duration-500`}
-                        whileHover={{ rotate: 360, scale: 1.1 }}
-                        transition={{ duration: 0.5 }}
+                <Card className={`glassmorphism-card overflow-hidden h-full group hover:scale-105 transition-all duration-500 interactive ${!isDarkMode ? 'border border-black' : 'border-gradient'} feature-card`}>
+                  {/* Video Section */}
+                  <div className="relative w-full h-64 bg-gradient-to-br from-gray-800 to-gray-900 flex items-center justify-center overflow-hidden">
+                    {feature.video ? (
+                      <video
+                        className="w-full h-full object-cover"
+                        autoPlay
+                        loop
+                        muted
+                        playsInline
                       >
-                        <feature.icon className="h-8 w-8 sm:h-10 sm:w-10 lg:h-12 lg:w-12 text-white group-hover:scale-125 transition-transform duration-500" />
-                      </motion.div>
-                    </div>
-                    <h3 className="text-lg sm:text-xl lg:text-2xl font-bold font-orbitron mb-3 sm:mb-4 gradient-text tracking-wide interactive hover-glow uppercase">
+                        <source src={feature.video} type="video/mp4" />
+                      </video>
+                    ) : (
+                      <div className="text-center text-gray-400">
+                        <feature.icon className="h-16 w-16 mx-auto mb-2 opacity-50" />
+                        <p className="text-sm font-electrolize">Video Coming Soon</p>
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Content Section */}
+                  <div className="p-5 sm:p-6 lg:p-8 text-center">
+                    <h3 className={`text-lg sm:text-xl lg:text-2xl font-bold font-orbitron mb-3 sm:mb-4 ${isDarkMode ? 'text-foreground' : 'gradient-text'} tracking-wide interactive uppercase`}>
                       {feature.title.toUpperCase()}
                     </h3>
                     <p className="text-xs sm:text-sm lg:text-base text-muted-foreground leading-relaxed font-electrolize tracking-wide interactive">
@@ -638,8 +638,9 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="credits" className="py-12 sm:py-16 lg:py-20 px-4 sm:px-6 lg:px-8 border-t border-gradient pointer-events-auto">
-        <div className="max-w-7xl mx-auto">
+      <section id="credits" className="relative py-12 sm:py-16 lg:py-20 px-4 sm:px-6 lg:px-8 border-t border-gradient overflow-hidden">
+        <AnimatedBackground isDarkMode={isDarkMode} />
+        <div className="max-w-7xl mx-auto relative z-10">
           <motion.div
             variants={containerVariants}
             initial="hidden"
@@ -649,7 +650,7 @@ export default function HomePage() {
           >
             <motion.h2
               variants={itemVariants}
-              className="text-3xl sm:text-4xl lg:text-5xl font-bold font-orbitron mb-4 sm:mb-6 text-balance gradient-text tracking-wide uppercase interactive hover-glow"
+              className={`text-3xl sm:text-4xl lg:text-5xl font-bold font-orbitron mb-4 sm:mb-6 text-balance ${isDarkMode ? 'text-foreground' : 'gradient-text'} tracking-wide uppercase interactive`}
             >
               MEET THE TEAM
             </motion.h2>
@@ -670,18 +671,18 @@ export default function HomePage() {
           >
             {teamProfiles.map((profile, index) => (
               <motion.div key={profile.id} variants={itemVariants}>
-                <Card className="bg-white/5 backdrop-blur-xl border border-white/10 p-5 sm:p-6 lg:p-8 h-full group hover:scale-105 hover:bg-white/10 hover:border-primary/30 transition-all duration-500 interactive pointer-events-auto">
+                <Card className={`glassmorphism-card p-5 sm:p-6 lg:p-8 h-full group hover:scale-105 transition-all duration-500 interactive ${!isDarkMode ? 'border border-black' : 'border-gradient'}`}>
                   <div className="text-center">
                     <div className="mb-4 sm:mb-5 lg:mb-6 flex justify-center">
                       <motion.div
-                        className={`p-3 sm:p-3.5 lg:p-4 rounded-full bg-gradient-to-r ${profile.gradient} bg-opacity-20 group-hover:bg-opacity-40 transition-all duration-500`}
+                        className={`p-3 sm:p-3.5 lg:p-4 rounded-full ${isDarkMode ? 'bg-black/20' : `bg-gradient-to-r ${profile.gradient} bg-opacity-20`} group-hover:bg-opacity-40 transition-all duration-500`}
                         whileHover={{ rotate: 360, scale: 1.1 }}
                         transition={{ duration: 0.5 }}
                       >
                         <profile.icon className="h-10 w-10 sm:h-11 sm:w-11 lg:h-12 lg:w-12 text-white group-hover:scale-125 transition-transform duration-500" />
                       </motion.div>
                     </div>
-                    <h3 className="text-xl sm:text-2xl lg:text-2xl font-bold font-orbitron mb-2 gradient-text tracking-wide interactive hover-glow uppercase">
+                    <h3 className={`text-xl sm:text-2xl lg:text-2xl font-bold font-orbitron mb-2 ${isDarkMode ? 'text-foreground' : 'gradient-text'} tracking-wide interactive uppercase`}>
                       {profile.name.toUpperCase()}
                     </h3>
                     <p className="text-sm sm:text-base lg:text-lg text-primary font-electrolize tracking-wide uppercase mb-3 sm:mb-4 interactive">
@@ -702,7 +703,7 @@ export default function HomePage() {
                     </div>
                     <Button
                       onClick={() => openProfile(profile.id)}
-                      className="gradient-bg text-white font-electrolize font-bold tracking-wider px-4 sm:px-5 lg:px-6 py-2 text-xs sm:text-sm glow-effect transition-all duration-300 transform hover:scale-110 uppercase interactive hover-pulse"
+                      className={`${isDarkMode ? 'bg-black text-white border border-black' : 'gradient-bg text-white'} font-electrolize font-bold tracking-wider px-4 sm:px-5 lg:px-6 py-2 text-xs sm:text-sm transition-all duration-300 transform hover:scale-110 uppercase interactive hover-pulse`}
                     >
                       DIGITAL PROFILE CARD
                     </Button>
@@ -763,21 +764,23 @@ export default function HomePage() {
                     <div className="profile-content">
                       <div className="profile-back">
                         <div className="profile-back-content flex flex-col justify-end h-full pb-8 text-center">
-                          <strong className="text-white font-orbitron tracking-wide">DIGITAL PROFILE CARD</strong>
+                          <strong className={`${isDarkMode ? 'text-black' : 'text-white'} font-orbitron tracking-wide`}>DIGITAL PROFILE CARD</strong>
                         </div>
                       </div>
                       <div className="profile-front">
                         <div className="profile-img">
-                          <div className="profile-circle"></div>
-                          <div className="profile-circle profile-right"></div>
-                          <div className="profile-circle profile-bottom"></div>
+                          <img
+                            src={profile?.photo}
+                            alt={profile?.name}
+                            className="w-full h-full object-cover rounded-[10px]"
+                          />
                         </div>
                         <div className="profile-front-content">
                           <div className="flex space-x-4 mb-4 justify-center">
                             <Button
                               variant="ghost"
                               size="sm"
-                              className="text-white hover:text-primary transition-colors interactive"
+                              className={`${isDarkMode ? 'text-black' : 'text-white'} hover:text-primary transition-colors interactive`}
                               onClick={() => {
                                 const url = profile?.id === 'yuvraj'
                                   ? 'https://www.linkedin.com'
@@ -790,7 +793,7 @@ export default function HomePage() {
                             <Button
                               variant="ghost"
                               size="sm"
-                              className="text-white hover:text-primary transition-colors interactive"
+                              className={`${isDarkMode ? 'text-black' : 'text-white'} hover:text-primary transition-colors interactive`}
                               onClick={() => {
                                 const url = profile?.id === 'yuvraj'
                                   ? 'https://github.com'
@@ -801,7 +804,7 @@ export default function HomePage() {
                               <Github className="h-5 w-5" />
                             </Button>
                           </div>
-                          <small className="profile-badge font-electrolize mt-4">DEVELOPER</small>
+                          <small className="profile-badge font-electrolize mt-38">DEVELOPER</small>
                           <div className="profile-description">
                             <div className="profile-title">
                               <p className="profile-name font-orbitron">
@@ -821,7 +824,6 @@ export default function HomePage() {
           })()}
       </AnimatePresence>
 
-      </div>
     </div>
   )
 }

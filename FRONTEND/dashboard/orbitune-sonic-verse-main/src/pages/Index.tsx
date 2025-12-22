@@ -211,38 +211,38 @@ const Index = () => {
       <Header />
 
       {/* Main Content Area */}
-      <div className="flex-1 flex relative z-10 overflow-hidden pt-14 sm:pt-16">
-        {/* Sidebar - Fixed width on desktop */}
-        <aside className="hidden xl:flex w-80 2xl:w-96 flex-shrink-0">
-          <div className="w-full h-full p-4 2xl:p-6">
+      <div className="flex-1 flex relative z-10 overflow-hidden pt-12 sm:pt-14 md:pt-16">
+        {/* Sidebar - Hidden on mobile, visible on large tablets and desktop */}
+        <aside className="hidden lg:flex w-80 xl:w-96 2xl:w-[440px] flex-shrink-0">
+          <div className="w-full h-full p-3 lg:p-4 2xl:p-6">
             <Sidebar />
           </div>
         </aside>
 
         {/* Main Content */}
-        <main className="flex-1 flex flex-col overflow-hidden">
+        <main className="flex-1 flex flex-col overflow-hidden w-full">
           <div className="flex-1 overflow-y-auto">
-            <div className="container mx-auto px-3 sm:px-4 md:px-6 lg:px-8 py-4 sm:py-6 lg:py-8 max-w-[1600px]">
+            <div className="container mx-auto px-2 xs:px-3 sm:px-4 md:px-6 lg:px-8 py-3 xs:py-4 sm:py-6 lg:py-8 max-w-[1600px]">
               {/* Hero Section */}
-              <section className="mb-8 sm:mb-10 lg:mb-14">
+              <section className="mb-4 xs:mb-6 sm:mb-8 lg:mb-14">
                 <HeroSection />
               </section>
 
               {/* AI Chatbot Section */}
-              <section className="mb-20 sm:mb-24 lg:mb-32">
+              <section className="mb-16 xs:mb-20 sm:mb-24 lg:mb-32">
                 <div className="max-w-5xl mx-auto">
                   {/* Section Header */}
-                  <div className="mb-4 sm:mb-5 lg:mb-6">
-                    <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold text-gradient font-orbitron mb-1.5 sm:mb-2">
+                  <div className="mb-3 xs:mb-4 sm:mb-5 lg:mb-6">
+                    <h2 className="text-base xs:text-lg sm:text-xl md:text-2xl lg:text-3xl font-bold text-gradient font-orbitron mb-1 xs:mb-1.5 sm:mb-2">
                       AI Music Companion
                     </h2>
-                    <p className="text-xs sm:text-sm lg:text-base text-muted-foreground font-electrolize">
+                    <p className="text-[10px] xs:text-xs sm:text-sm lg:text-base text-muted-foreground font-electrolize">
                       Tell me your mood or search for songs — I'll curate the perfect 3D audio experience
                     </p>
                   </div>
 
                   {/* Chat Container */}
-                  <div className="glass-strong rounded-xl sm:rounded-2xl lg:rounded-3xl overflow-hidden shadow-2xl border border-white/10">
+                  <div className="glass-strong rounded-lg xs:rounded-xl sm:rounded-2xl lg:rounded-3xl overflow-hidden shadow-2xl border border-white/10">
                     <AnimatePresence>
                       {showChat && (
                         <motion.div
@@ -253,18 +253,18 @@ const Index = () => {
                           transition={{ duration: 0.35, ease: 'easeOut' }}
                         >
                           {/* Chat Header */}
-                          <div className="px-3 sm:px-4 md:px-6 py-3 sm:py-4 border-b border-white/10 bg-gradient-to-r from-primary/5 via-secondary/5 to-accent/5">
-                            <div className="flex items-center gap-2 sm:gap-3">
-                              <div className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-accent animate-pulse" />
-                              <span className="text-[10px] sm:text-xs lg:text-sm font-medium text-foreground/80 font-electrolize uppercase tracking-wider">
+                          <div className="px-2 xs:px-3 sm:px-4 md:px-6 py-2 xs:py-3 sm:py-4 border-b border-white/10 bg-gradient-to-r from-primary/5 via-secondary/5 to-accent/5">
+                            <div className="flex items-center gap-1.5 xs:gap-2 sm:gap-3">
+                              <div className="w-1 h-1 xs:w-1.5 xs:h-1.5 sm:w-2 sm:h-2 rounded-full bg-accent animate-pulse" />
+                              <span className="text-[9px] xs:text-[10px] sm:text-xs lg:text-sm font-medium text-foreground/80 font-electrolize uppercase tracking-wider">
                                 Active Session
                               </span>
                             </div>
                           </div>
 
                           {/* Messages Area */}
-                          <ScrollArea className="h-[350px] sm:h-[400px] md:h-[450px] lg:h-[500px] px-3 sm:px-4 md:px-6 py-4 sm:py-5 lg:py-6">
-                            <div className="space-y-4 sm:space-y-5 lg:space-y-7">
+                          <ScrollArea className="h-[280px] xs:h-[320px] sm:h-[350px] md:h-[400px] lg:h-[500px] px-2 xs:px-3 sm:px-4 md:px-6 py-3 xs:py-4 sm:py-5 lg:py-6">
+                            <div className="space-y-3 xs:space-y-4 sm:space-y-5 lg:space-y-7">
                               {messages.map((msg) => (
                                 <ChatMessage key={msg.id} message={msg} />
                               ))}
@@ -275,7 +275,7 @@ const Index = () => {
                     </AnimatePresence>
 
                     {/* Input Area (always visible) */}
-                    <div className="px-3 sm:px-4 md:px-6 py-3 sm:py-4 lg:py-5 border-t border-white/10 bg-background/40">
+                    <div className="px-2 xs:px-3 sm:px-4 md:px-6 py-2 xs:py-3 sm:py-4 lg:py-5 border-t border-white/10 bg-background/40">
                       <ConversationalInput 
                         onSend={handleSend} 
                         onSongSelected={handleSongSelected}

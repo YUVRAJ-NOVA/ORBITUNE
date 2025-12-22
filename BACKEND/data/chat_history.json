@@ -592,6 +592,183 @@
         "intent": "chat",
         "timestamp": "2025-11-24T13:14:48.744865",
         "metadata": {}
+      },
+      {
+        "id": "3465593ffd56",
+        "message": "hey, i am sad i got into a fight with my colleague",
+        "sender": "user",
+        "intent": "chat",
+        "timestamp": "2025-11-28T11:03:03.986072",
+        "metadata": {
+          "method": "context_analysis",
+          "keywords_found": [],
+          "search_keywords": 0,
+          "chat_keywords": 0,
+          "detection_time_ms": 0
+        }
+      },
+      {
+        "id": "195c08326b24",
+        "message": "Morning dude! Ready for some tunes? What are you in the mood for?",
+        "sender": "bot",
+        "intent": "chat",
+        "timestamp": "2025-11-28T11:03:03.989074",
+        "metadata": {}
+      },
+      {
+        "id": "20dfc30baa78",
+        "message": "hey, i am sad i got into a fight with my colleague",
+        "sender": "user",
+        "intent": "chat",
+        "timestamp": "2025-11-28T11:03:48.902747",
+        "metadata": {
+          "method": "context_analysis",
+          "keywords_found": [],
+          "search_keywords": 0,
+          "chat_keywords": 0,
+          "detection_time_ms": 0
+        }
+      },
+      {
+        "id": "3c4bc37c71f6",
+        "message": "Yo good morning! \u2600\ufe0f What are you in the mood for?",
+        "sender": "bot",
+        "intent": "chat",
+        "timestamp": "2025-11-28T11:03:48.904738",
+        "metadata": {}
+      },
+      {
+        "id": "e33b40422b01",
+        "message": "TODAY WAS MY VIVA AND WENT NOT WELL",
+        "sender": "user",
+        "intent": "chat",
+        "timestamp": "2025-12-01T12:42:54.797245",
+        "metadata": {
+          "method": "context_analysis",
+          "keywords_found": [],
+          "search_keywords": 0,
+          "chat_keywords": 0,
+          "detection_time_ms": 0
+        }
+      },
+      {
+        "id": "da81d9b5c396",
+        "message": "Yoo that's dope! Tell me more \u2728",
+        "sender": "bot",
+        "intent": "chat",
+        "timestamp": "2025-12-01T12:42:54.801255",
+        "metadata": {}
+      },
+      {
+        "id": "0e7c28939795",
+        "message": "SUGGEST ME SOME RELATED SONGS",
+        "sender": "user",
+        "intent": "hybrid",
+        "timestamp": "2025-12-01T12:43:08.518340",
+        "metadata": {
+          "method": "keyword_check",
+          "keywords_found": [],
+          "pattern_match": "hybrid",
+          "detection_time_ms": 0
+        }
+      },
+      {
+        "id": "2fad461424f5",
+        "message": "On it! Searching for some fire tracks \ud83d\udd25",
+        "sender": "bot",
+        "intent": "hybrid",
+        "timestamp": "2025-12-01T12:43:08.521497",
+        "metadata": {
+          "song_results": [
+            {
+              "id": "2669cdc6fd87",
+              "title": "Saiyaara Title Song | Ahaan Panday, Aneet Padda | Tanishk Bagchi, Faheem A, Arslan N | Irshad Kamil",
+              "artist": "YRF",
+              "album": "Saiyaara Title Song | Ahaan Panday, Aneet Padda | Tanishk Bagchi, Faheem A, Arslan N | Irshad Kamil",
+              "duration": 248,
+              "thumbnail": "http://127.0.0.1:8000/media/thumbnails/2669cdc6fd87.jpg",
+              "audioUrl": "http://127.0.0.1:8000/media/spatial/2669cdc6fd87/orbitune_3d_professional.wav",
+              "genre": null,
+              "releaseYear": 2025,
+              "createdAt": "2025-11-21T08:34:06.069864",
+              "updatedAt": "2025-11-21T08:34:06.069864"
+            },
+            {
+              "id": "df56464f5175",
+              "title": "Aditya Rikhari - Paaro (Official Video)",
+              "artist": "Aditya Rikhari",
+              "album": "Aditya Rikhari - Paaro (Official Video)",
+              "duration": 218,
+              "thumbnail": "http://127.0.0.1:8000/media/thumbnails/df56464f5175.jpg",
+              "audioUrl": "http://127.0.0.1:8000/media/spatial/df56464f5175/orbitune_3d_professional.wav",
+              "genre": null,
+              "releaseYear": 2024,
+              "createdAt": "2025-11-22T07:23:25.159405",
+              "updatedAt": "2025-11-22T07:23:25.159405"
+            },
+            {
+              "id": "c37007570d1a",
+              "title": "Bolna - Kapoor & Sons | Sidharth Malhotra | Alia Bhatt | Arijit Singh | Asees | Tanishk",
+              "artist": "Sony Music India",
+              "album": "Bolna - Kapoor & Sons | Sidharth Malhotra | Alia Bhatt | Arijit Singh | Asees | Tanishk",
+              "duration": 127,
+              "thumbnail": "http://127.0.0.1:8000/media/thumbnails/c37007570d1a.jpg",
+              "audioUrl": "http://127.0.0.1:8000/media/spatial/c37007570d1a/orbitune_3d_professional.wav",
+              "genre": null,
+              "releaseYear": 2016,
+              "createdAt": "2025-11-22T08:09:43.803012",
+              "updatedAt": "2025-11-22T08:09:43.803012"
+            },
+            {
+              "id": "d3cf54ee15ca",
+              "title": "SAD GAANA (Animated Video) | BALI | AN1K8T | KALA KHATTA EP",
+              "artist": "Mr. BALI",
+              "album": "SAD GAANA (Animated Video) | BALI | AN1K8T | KALA KHATTA EP",
+              "duration": 163,
+              "thumbnail": "http://127.0.0.1:8000/media/thumbnails/d3cf54ee15ca.jpg",
+              "audioUrl": "http://127.0.0.1:8000/media/spatial/d3cf54ee15ca/orbitune_3d_professional.wav",
+              "genre": null,
+              "releaseYear": 2025,
+              "createdAt": "2025-11-22T08:56:59.516852",
+              "updatedAt": "2025-11-22T08:56:59.517359"
+            },
+            {
+              "id": "0951e67dd6c8",
+              "title": "TU (Official Music Video): TALWIINDER | JACKIE SHROFF | NEELAM KOTHARI | SANJOY | BHUSHAN KUMAR",
+              "artist": "T-Series",
+              "album": "TU (Official Music Video): TALWIINDER | JACKIE SHROFF | NEELAM KOTHARI | SANJOY | BHUSHAN KUMAR",
+              "duration": 132,
+              "thumbnail": "http://127.0.0.1:8000/media/thumbnails/0951e67dd6c8.jpg",
+              "audioUrl": "http://127.0.0.1:8000/media/spatial/0951e67dd6c8/orbitune_3d_professional.wav",
+              "genre": null,
+              "releaseYear": 2024,
+              "createdAt": "2025-11-22T10:06:51.251801",
+              "updatedAt": "2025-11-22T10:06:51.252326"
+            }
+          ]
+        }
+      },
+      {
+        "id": "ff095145048e",
+        "message": "HEY",
+        "sender": "user",
+        "intent": "chat",
+        "timestamp": "2025-12-16T13:42:21.916776",
+        "metadata": {
+          "method": "context_analysis",
+          "keywords_found": [],
+          "search_keywords": 0,
+          "chat_keywords": 0,
+          "detection_time_ms": 0
+        }
+      },
+      {
+        "id": "e4901cc36a7c",
+        "message": "Hey! What's up? What are you in the mood for?",
+        "sender": "bot",
+        "intent": "chat",
+        "timestamp": "2025-12-16T13:42:21.919775",
+        "metadata": {}
       }
     ],
     "test_user_123": [

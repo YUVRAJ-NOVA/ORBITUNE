@@ -56,9 +56,9 @@ const Sidebar = () => {
     const songsToDisplay = getSongsForTab();
 
     return (
-        <div className="glass-strong rounded-xl lg:rounded-2xl xl:rounded-3xl p-3 sm:p-4 lg:p-5 xl:p-6 h-full flex flex-col border border-white/10 shadow-2xl">
+        <div className="glass-strong rounded-xl lg:rounded-2xl xl:rounded-3xl p-3 sm:p-4 lg:p-5 xl:p-6 max-h-[600px] flex flex-col border border-white/10 shadow-2xl">
             {/* Header */}
-            <div className="mb-4 lg:mb-5">
+            <div className="mb-4 lg:mb-5 flex-shrink-0">
                 {/* Title with stats */}
                 <div className="flex items-center justify-between mb-3 lg:mb-4">
                     <h2 className="text-lg sm:text-xl lg:text-2xl font-bold text-gradient font-orbitron">Library</h2>
@@ -105,7 +105,7 @@ const Sidebar = () => {
             </div>
 
             {/* Content */}
-            <ScrollArea className="flex-1 -mr-2 lg:-mr-4 pr-2 lg:pr-4">
+            <ScrollArea className="flex-1 -mr-2 lg:-mr-4 pr-2 lg:pr-4 max-h-[calc(100vh-320px)] overflow-y-auto">
                 {activeTab === 'playlists' ? (
                     <div className="space-y-3 lg:space-y-4">
                         <Button
@@ -164,23 +164,16 @@ const Sidebar = () => {
                                         )}
                                     >
                                         <div className="flex items-center gap-3 sm:gap-3.5 lg:gap-4">
-                                            {/* Thumbnail with play overlay */}
+                                            {/* Thumbnail */}
                                             <div className="relative w-11 h-11 sm:w-12 sm:h-12 lg:w-14 lg:h-14 flex-shrink-0">
                                                 <img
                                                     src={song.thumbnail}
                                                     alt={song.title}
                                                     className="w-full h-full object-cover rounded-md lg:rounded-lg shadow-md"
                                                 />
-                                                {isPlaying ? (
-                                                    <div className="absolute inset-0 bg-primary/30 backdrop-blur-[1px] flex items-center justify-center rounded-md lg:rounded-lg">
-                                                        <div className="flex gap-0.5">
-                                                            <div className="w-1 bg-white rounded-full animate-pulse" style={{ height: '12px', animationDelay: '0ms' }} />
-                                                            <div className="w-1 bg-white rounded-full animate-pulse" style={{ height: '16px', animationDelay: '150ms' }} />
-                                                            <div className="w-1 bg-white rounded-full animate-pulse" style={{ height: '12px', animationDelay: '300ms' }} />
-                                                        </div>
-                                                    </div>
-                                                ) : (
-                                                    <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center rounded-md lg:rounded-lg">
+                                                {/* Play button overlay */}
+                                                {!isPlaying && (
+                                                    <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center rounded-md lg:rounded-lg z-10">
                                                         <Play className="w-4 h-4 lg:w-5 lg:h-5 text-white drop-shadow-lg" fill="white" />
                                                     </div>
                                                 )}

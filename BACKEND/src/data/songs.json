@@ -90,6 +90,32 @@
       "releaseYear": 2023,
       "createdAt": "2025-11-23T09:50:21.064260",
       "updatedAt": "2025-11-23T09:50:21.064260"
+    },
+    {
+      "id": "2d1a7bd2a8bf",
+      "title": "HASEEN - TALWIINDER, NDS, RIPPY (Official Visualizer)",
+      "artist": "Talwiinder",
+      "album": "HASEEN - TALWIINDER, NDS, RIPPY (Official Visualizer)",
+      "duration": 175,
+      "thumbnail": "http://127.0.0.1:8000/media/thumbnails/2d1a7bd2a8bf.jpg",
+      "audioUrl": "http://127.0.0.1:8000/media/spatial/2d1a7bd2a8bf/orbitune_3d_professional.wav",
+      "genre": null,
+      "releaseYear": 2025,
+      "createdAt": "2025-11-28T05:42:28.702777",
+      "updatedAt": "2025-11-28T05:42:28.702777"
+    },
+    {
+      "id": "b65f9da91993",
+      "title": "Shubh - Cheques (Official Music Video)",
+      "artist": "SHUBH",
+      "album": "Shubh - Cheques (Official Music Video)",
+      "duration": 189,
+      "thumbnail": "http://127.0.0.1:8000/media/thumbnails/b65f9da91993.jpg",
+      "audioUrl": "http://127.0.0.1:8000/media/spatial/b65f9da91993/orbitune_3d_professional.wav",
+      "genre": null,
+      "releaseYear": 2023,
+      "createdAt": "2025-12-01T07:33:32.555683",
+      "updatedAt": "2025-12-01T07:33:32.555683"
     }
   ],
   "lastId": 0,

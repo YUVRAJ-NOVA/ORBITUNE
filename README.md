@@ -1,3 +1,10 @@
+
+> **ORBITUNE PROPRIETARY LICENSE & TERMS OF USE**
+> 
+> This project is proprietary and strictly confidential. All code, algorithms, UI, and documentation are the exclusive intellectual property of Yuvraj Singh Kushwah & Subhro Pal. No part of this project is open source. Viewing is permitted only for academic verification and evaluation. **Execution, copying, distribution, or commercial use is strictly prohibited.**
+> 
+> See the [LICENSE](./LICENSE) file for full terms and penalties for unauthorized use.
+
 # 🎵 ORBITUNE - 3D Audio Experience with AI Companion
 
 ![ORBITUNE Banner](https://img.shields.io/badge/ORBITUNE-3D%20Audio-blueviolet?style=for-the-badge&logo=music)

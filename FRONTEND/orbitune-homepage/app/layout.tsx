@@ -36,8 +36,8 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en">
-      <body className={`font-electrolize ${orbitron.variable} ${electrolize.variable}`}>
+    <html lang="en" suppressHydrationWarning>
+      <body className={`font-electrolize ${orbitron.variable} ${electrolize.variable}`} suppressHydrationWarning>
         <Suspense fallback={null}>{children}</Suspense>
         <Analytics />
       </body>
