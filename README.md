@@ -1,9 +1,27 @@
 
-> **ORBITUNE PROPRIETARY LICENSE & TERMS OF USE**
+> **⚠️ ORBITUNE PROPRIETARY LICENSE & TERMS OF USE**
 > 
-> This project is proprietary and strictly confidential. All code, algorithms, UI, and documentation are the exclusive intellectual property of Yuvraj Singh Kushwah & Subhro Pal. No part of this project is open source. Viewing is permitted only for academic verification and evaluation. **Execution, copying, distribution, or commercial use is strictly prohibited.**
+> **COPYRIGHT © 2025 Yuvraj Singh Kushwah & Subhro Pal. All Rights Reserved.**
 > 
-> See the [LICENSE](./LICENSE) file for full terms and penalties for unauthorized use.
+> This project and all its components are **STRICTLY CONFIDENTIAL** and **PROPRIETARY**. 
+> All code, algorithms, UI designs, documentation, and methodologies are the exclusive 
+> intellectual property of the copyright holders.
+> 
+> **🚫 NO PART OF THIS PROJECT IS OPEN SOURCE.**
+> 
+> Viewing is permitted **ONLY** for:
+> - ✓ Academic verification and evaluation purposes
+> - ✓ Assessment of technical competence for Jagran Lakecity University
+> 
+> **STRICTLY PROHIBITED:**
+> - ❌ Execution, compilation, or deployment
+> - ❌ Copying, reproduction, or distribution
+> - ❌ Commercial use or derivative works
+> - ❌ Reverse engineering or data mining
+> 
+> **⚖️ Violations will result in legal action with penalties up to ₹20,00,000 (INR) or $150,000 (USD).**
+> 
+> 📄 See the [LICENSE](./LICENSE) file for complete terms, penalties, and contact information.
 
 # 🎵 ORBITUNE - 3D Audio Experience with AI Companion
 
@@ -353,13 +371,38 @@ This project is licensed under the MIT License - see the LICENSE file for detail
 
 ---
 
+## �‍💻 Creators & Copyright Holders
+
+<div align="center">
+
+### **Yuvraj Singh Kushwah**
+📧 [yuvrajsk.bpl@gmail.com](mailto:yuvrajsk.bpl@gmail.com)  
+🔗 [LinkedIn Profile](https://www.linkedin.com/in/yuvraj-singh-kushwah-2b88b8366/)  
+🌐 [Portfolio Website](https://web-portfolio-yuvraj.vercel.app/)
+
+### **Subhro Pal**
+📧 [shubhropal62@gmail.com](mailto:shubhropal62@gmail.com)  
+🔗 [LinkedIn Profile](https://www.linkedin.com/in/subhro-pal-b00a60356/)  
+🌐 [Portfolio Website](https://subhroportfolio.netlify.app)
+
+---
+
+**For licensing inquiries, permission requests, or to report violations, contact the creators directly.**
+
+</div>
+
+---
+
 ## 📧 Support
 
-If you encounter issues:
+**⚠️ IMPORTANT: This project is proprietary. Support is provided ONLY for academic evaluation purposes.**
+
+If you encounter issues during academic review:
 1. Check the [Troubleshooting](#-troubleshooting) section
 2. Review backend and frontend logs
-3. Open an issue on GitHub
-4. Contact the development team
+3. Contact the creators via email (see above)
+
+**Note:** Execution, deployment, or commercial use support will NOT be provided as these activities violate the license terms.
 
 ---
 
@@ -378,12 +421,34 @@ If you encounter issues:
 
 ---
 
+## ⚖️ Legal Notice
+
+**ORBITUNE™** is a trademark of Yuvraj Singh Kushwah & Subhro Pal.
+
+This project contains **TRADE SECRETS** including proprietary algorithms, AI implementations, 
+and audio processing techniques. Any unauthorized disclosure, use, or reproduction is 
+strictly prohibited and will result in immediate legal action.
+
+Protected components include:
+- 🔒 Dynamic Distance Variation formula
+- 🔒 HRTF binaural processing implementation
+- 🔒 Gemini AI prompt engineering structures
+- 🔒 Genre-aware spatial positioning strategies
+- 🔒 Htdemucs configuration optimizations
+- 🔒 Dual-mode interface architecture
+
+**Jurisdiction:** Courts of Bhopal, Madhya Pradesh, India
+
+---
+
 <div align="center">
 
-**Made with ❤️ by the ORBITUNE Team**
+**© 2025 Yuvraj Singh Kushwah & Subhro Pal. All Rights Reserved.**
 
-🎵 **Enjoy Your 3D Audio Journey!** 🚀
+🎵 **ORBITUNE - Redefining 3D Audio Excellence** 🚀
 
-[Report Bug](https://github.com/your-repo/issues) · [Request Feature](https://github.com/your-repo/issues) · [Documentation](https://github.com/your-repo/wiki)
+**Made with ❤️ and Innovation**
+
+[📄 View Full License](./LICENSE) · [📧 Contact Creators](#-creators--copyright-holders) · [⚖️ Report Violation](mailto:yuvrajsk.bpl@gmail.com)
 
 </div>

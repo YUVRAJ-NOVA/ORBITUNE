@@ -1,4 +1,26 @@
 """
+╔══════════════════════════════════════════════════════════════════════════════╗
+║              ORBITUNE - Main Chatbot Service                                ║
+║                                                                              ║
+║  COPYRIGHT © 2025 Yuvraj Singh Kushwah & Subhro Pal. All Rights Reserved.   ║
+║                                                                              ║
+║  PROPRIETARY AI/ML IMPLEMENTATION - TRADE SECRETS PROTECTED                 ║
+║                                                                              ║
+║  This module orchestrates ORBITUNE's conversational AI system powered by    ║
+║  Gemini Flash 2.0 with proprietary prompt engineering and intent detection. ║
+║                                                                              ║
+║  Protected Trade Secrets:                                                   ║
+║  • Proprietary prompt engineering structures for Gemini AI                  ║
+║  • Intent detection confidence scoring methodology                          ║
+║  • User profiling and preference extraction algorithms                      ║
+║  • Conversation memory management system                                    ║
+║  • Hybrid search/chat mode orchestration logic                              ║
+║                                                                              ║
+║  Unauthorized extraction or replication is STRICTLY PROHIBITED.             ║
+║                                                                              ║
+║  Contact: yuvrajsk.bpl@gmail.com | shubhropal62@gmail.com                   ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
 Main Chatbot Service for ORBITUNE
 Orchestrates intent detection, user profiling, memory, and response generation
 """

@@ -1,8 +1,31 @@
 {
-  "name": "vite_react_shadcn_ts",
+  "name": "orbitune-dashboard",
+  "version": "1.0.0",
+  "description": "ORBITUNE - 3D Audio Experience Dashboard Application",
   "private": true,
-  "version": "0.0.0",
   "type": "module",
+  "author": {
+    "name": "Yuvraj Singh Kushwah & Subhro Pal",
+    "email": "yuvrajsk.bpl@gmail.com"
+  },
+  "contributors": [
+    {
+      "name": "Yuvraj Singh Kushwah",
+      "email": "yuvrajsk.bpl@gmail.com",
+      "url": "https://web-portfolio-yuvraj.vercel.app/"
+    },
+    {
+      "name": "Subhro Pal",
+      "email": "shubhropal62@gmail.com",
+      "url": "https://subhroportfolio.netlify.app"
+    }
+  ],
+  "license": "PROPRIETARY",
+  "copyright": "Copyright © 2025 Yuvraj Singh Kushwah & Subhro Pal. All Rights Reserved.",
+  "repository": {
+    "type": "private",
+    "url": "PROPRIETARY - NOT FOR DISTRIBUTION"
+  },
   "scripts": {
     "dev": "vite --port 5173",
     "build": "vite build",

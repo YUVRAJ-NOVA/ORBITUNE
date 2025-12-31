@@ -1,4 +1,31 @@
 """
+╔══════════════════════════════════════════════════════════════════════════════╗
+║           ORBITUNE - Professional 3D Spatial Audio Engine                   ║
+║                                                                              ║
+║  COPYRIGHT © 2025 Yuvraj Singh Kushwah & Subhro Pal. All Rights Reserved.   ║
+║                                                                              ║
+║  ⚠️  CRITICAL TRADE SECRET - MAXIMUM PROTECTION                             ║
+║                                                                              ║
+║  This file contains the core proprietary algorithms and methodologies       ║
+║  that define ORBITUNE's revolutionary 3D audio processing system.           ║
+║                                                                              ║
+║  PROTECTED TRADE SECRETS (Examples):                                        ║
+║  • Dynamic Distance Variation formula: distance(θ) = base × (1.125 - 0.475×cos(θ)) ║
+║  • Azimuth calculation for smooth 360° rotation                             ║
+║  • Time-varying spatial positioning curves                                  ║
+║  • Genre-specific rotation speed profiles                                   ║
+║  • Professional HRTF binaural positioning implementation                    ║
+║  • Broadcast-quality mastering chain                                        ║
+║                                                                              ║
+║  ANY unauthorized use, copying, reverse engineering, or disclosure of       ║
+║  these algorithms will result in IMMEDIATE LEGAL ACTION with statutory      ║
+║  damages of up to ₹20,00,000 (INR) or $150,000 (USD) per violation.        ║
+║                                                                              ║
+║  Jurisdiction: Courts of Bhopal, Madhya Pradesh, India                      ║
+║                                                                              ║
+║  Contact: yuvrajsk.bpl@gmail.com | shubhropal62@gmail.com                   ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
 ORBITUNE - Professional 3D Spatial Audio
 =========================================
 Broadcast-quality 3D audio with genre-aware processing

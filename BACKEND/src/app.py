@@ -1,4 +1,17 @@
-"""ORBITUNE Backend API - FastAPI app
+"""
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                          ORBITUNE Backend API                                ║
+║                                                                              ║
+║  COPYRIGHT © 2025 Yuvraj Singh Kushwah & Subhro Pal. All Rights Reserved.   ║
+║                                                                              ║
+║  PROPRIETARY AND CONFIDENTIAL - VIEWING ONLY FOR ACADEMIC EVALUATION        ║
+║  Execution, copying, or distribution is STRICTLY PROHIBITED.                ║
+║  See LICENSE file for full terms.                                           ║
+║                                                                              ║
+║  Contact: yuvrajsk.bpl@gmail.com | shubhropal62@gmail.com                   ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+ORBITUNE Backend API - FastAPI app
 
 Exposes endpoints that drive the AI-ML 3D audio pipeline
 and serve JSON data + local folder audio/thumbnails.

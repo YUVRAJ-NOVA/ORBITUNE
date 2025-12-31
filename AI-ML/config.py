@@ -1,4 +1,24 @@
 """
+╔══════════════════════════════════════════════════════════════════════════════╗
+║              ORBITUNE - Audio Processing Configuration                      ║
+║                                                                              ║
+║  COPYRIGHT © 2025 Yuvraj Singh Kushwah & Subhro Pal. All Rights Reserved.   ║
+║                                                                              ║
+║  PROPRIETARY AND CONFIDENTIAL - TRADE SECRETS PROTECTED                     ║
+║  This file contains proprietary configuration parameters and optimization   ║
+║  settings that are protected as trade secrets. Any unauthorized use,        ║
+║  copying, or disclosure is strictly prohibited and may result in legal      ║
+║  action with damages up to ₹20,00,000 (INR) or $150,000 (USD).             ║
+║                                                                              ║
+║  Protected Trade Secrets Include:                                           ║
+║  • Htdemucs configuration parameters (shifts, overlap)                      ║
+║  • Audio quality settings optimized for 3D spatialization                   ║
+║  • YouTube download bypass configurations                                   ║
+║  • GPU/CPU processing optimization parameters                               ║
+║                                                                              ║
+║  Contact: yuvrajsk.bpl@gmail.com | shubhropal62@gmail.com                   ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
 ORBITUNE - Audio Processing Configuration
 Centralized settings for all audio processing operations
 """
