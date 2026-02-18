@@ -1,7 +1,7 @@
 
 > **⚠️ ORBITUNE PROPRIETARY LICENSE & TERMS OF USE**
 > 
-> **COPYRIGHT © 2025 Yuvraj Singh Kushwah & Subhro Pal. All Rights Reserved.**
+> **COPYRIGHT © 2026 Yuvraj Singh Kushwah & Subhro Pal. All Rights Reserved.**
 > 
 > This project and all its components are **STRICTLY CONFIDENTIAL** and **PROPRIETARY**. 
 > All code, algorithms, UI designs, documentation, and methodologies are the exclusive 
